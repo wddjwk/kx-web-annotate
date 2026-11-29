@@ -1,0 +1,20 @@
+{
+  "name": "kx-web-annotate",
+  "version": "0.1.0",
+  "description": "KX-网页批注：任意网页上的压感批注浮层，可作 Chrome/Edge 扩展或 JS 库使用。",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "icons": "node scripts/make-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/config.test.mjs",
+    "check": "node --check src/annotate.js && node --check extension/background.js && node --check extension/popup.js && node --check extension/options.js && node --check extension/lib/config.js && node --check extension/lib/inject.js"
+  },
+  "files": [
+    "dist/lib/kx-annotate.js",
+    "dist/lib/kx-annotate.css"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>KX-网页批注</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header class="head">
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <div class="title">
+      <h1>KX-网页批注</h1>
+      <span id="version" class="ver"></span>
+    </div>
+  </header>
+
+  <div class="card">
+    <label class="row">
+      <span>全局启用</span>
+      <input id="enabled" type="checkbox" class="switch">
+    </label>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <span class="cap">当前页面</span>
+      <span id="status" class="pill" data-kind="muted">检测中…</span>
+    </div>
+    <div id="url" class="url"></div>
+  </div>
+
+  <div class="actions">
+    <button id="inject" class="btn primary" disabled>立即加载到本页</button>
+    <button id="options" class="btn">设置…</button>
+  </div>
+
+  <p class="hint">页面右上角的钢笔按钮可展开工具条；Ctrl+E 进入批注模式。批注按页面坐标保存，随页面滚动而移动。</p>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

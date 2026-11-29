@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>KX-网页批注 · 设置</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <main>
+    <header class="head big">
+      <img src="icons/icon48.png" alt="" width="36" height="36">
+      <div class="title">
+        <h1>KX-网页批注</h1>
+        <span id="version" class="ver"></span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>展示规则</h2>
+      <p class="desc">扩展会自动把批注浮层注入匹配的页面。规则针对<strong>完整 URL</strong> 匹配，不区分大小写，每行一条正则表达式。不展示列表优先于展示列表。</p>
+      <label class="row">
+        <span>全局启用</span>
+        <input id="enabled" type="checkbox" class="switch">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>展示页面（包含）</h2>
+      <p class="desc">为空表示全部页面。示例：<code>^https://example\.com/</code></p>
+      <textarea id="include" rows="5" spellcheck="false" placeholder="^https://example\.com/"></textarea>
+      <div id="include-info" class="info"></div>
+    </section>
+
+    <section class="card">
+      <h2>不展示页面（排除）</h2>
+      <p class="desc">优先级高于包含列表。示例：<code>^https://mail\.google\.com/</code></p>
+      <textarea id="exclude" rows="5" spellcheck="false" placeholder="^https://mail\.google\.com/"></textarea>
+      <div id="exclude-info" class="info"></div>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="btn primary">保存</button>
+      <button id="reset" class="btn">恢复默认</button>
+      <span id="msg" class="msg"></span>
+    </div>
+
+    <p class="foot">配置保存在 chrome.storage.sync；保存后对已打开且符合规则的页面即时生效。浏览器内部页面（chrome://、edge://）、扩展商店和内置 PDF 查看器不支持注入。版本 <span id="foot-version"></span></p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

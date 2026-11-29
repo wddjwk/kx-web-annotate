@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KX-网页批注 · Demo</title>
+<style>
+  :root { --ink: #1b2430; --dim: #6b7986; --accent: #b45309; --line: #e6dfcd; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #faf7f0;
+    color: var(--ink);
+    font: 17px/1.9 "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 140px; }
+  h1 { font-size: 30px; line-height: 1.35; margin: 0 0 6px; }
+  .sub { color: var(--dim); font-size: 14px; margin-bottom: 36px; }
+  h2 { font-size: 21px; margin: 48px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+  p { margin: 0 0 14px; text-align: justify; }
+  blockquote { margin: 20px 0; padding: 12px 18px; border-left: 3px solid var(--accent); background: #fffdf7; color: #43505d; }
+  code { font: 14px/1.6 Consolas, monospace; background: #f1eadb; padding: 1px 5px; border-radius: 5px; }
+  .tip { margin-top: 40px; padding: 14px 18px; border: 1px dashed var(--accent); border-radius: 12px; color: var(--accent); font-size: 14px; line-height: 1.8; }
+  .filler { color: #59636e; }
+</style>
+</head>
+<body>
+<main>
+  <h1>KX-网页批注 · 演示页</h1>
+  <p class="sub">这个页面用来验证批注浮层：按 Ctrl+E 进入批注模式，用鼠标或数位笔写几笔，然后向下滚动页面——墨迹应当跟着内容一起移动。</p>
+
+  <div class="tip">
+    操作提示：<br>
+    1. Ctrl+E 开启批注，再按一次退出；<br>
+    2. Ctrl+Z 撤销，Ctrl+R 显示/隐藏墨迹；<br>
+    3. 工具条右侧的折叠按钮可收成一个钢笔悬浮球。
+  </div>
+
+  <h2>第一节 · 坐标锚定</h2>
+  <p>批注的墨迹按页面坐标存储，而不是视口坐标。画布本身是一个覆盖视口的固定浮层，渲染时整体按滚动偏移平移，因此墨迹始终贴在页面内容上。滚动、缩放或翻页后，笔迹不会停留在屏幕上原来的位置。</p>
+  <p class="filler">这是一段用于撑开页面高度的普通文字。批注工具不会给宿主页面增加 padding 或 margin，所有界面元素都是 fixed 浮层，关闭编辑模式后不影响页面滚动与选择。</p>
+  <p class="filler">在批注模式下，画布会接管指针事件，避免误触链接；退出批注模式后，页面恢复正常的点击、滚动与文本选择。</p>
+
+  <h2>第二节 · 压感笔画</h2>
+  <p>笔画轮廓由 perfect-freehand 生成，支持数位笔的压力读数（Pointer Events 的 <code>pressure</code> 字段）。鼠标绘制时使用模拟压力，线条同样带有收笔和转折的宽度变化。</p>
+  <blockquote>试试用数位板在这个段落上写几个字，然后把页面滚动到下一屏，再回来看看笔迹是否仍然附着在原来的文字上。</blockquote>
+  <p class="filler">工欲善其事，必先利其器。批注工具的价值在于把阅读、讲解和记录放在同一个页面上，而不必切换到截图软件。</p>
+
+  <h2>第三节 · 擦除与颜色</h2>
+  <p>橡皮提供四种模式：选区像素擦除、选区笔记擦除、像素擦除与笔记擦除。默认的选区像素擦除可以圈住一块区域，只擦掉区域内的墨迹，讲解时非常适合“涂改局部”。</p>
+  <p class="filler">颜色支持六种预设与自定义取色；粗细可在工具栏的滑杆或数字框调节，也可以把鼠标悬停在色块上滚动滚轮。</p>
+
+  <h2>第四节 · 持久化</h2>
+  <p>批注按页面路径保存在浏览器的 localStorage 中，刷新后自动恢复。工具栏还支持导出 PNG，把当前页面的笔迹合并成一张透明背景的图片。</p>
+  <p class="filler">下面是更多用于撑开页面高度的文字。将页面滚动到很远的位置，再画一笔，然后回到顶部——这一笔应当只出现在它被画下的页面位置，而不是固定在屏幕上的某个角落。</p>
+  <p class="filler">如果你在使用浏览器扩展版本，默认会在页面右上角显示一个钢笔悬浮球，点开后是完整的工具条。扩展的选项页可以按正则表达式配置在哪些页面显示、在哪些页面隐藏。</p>
+  <p class="filler">这一段之后还有内容，请继续向下滚动。</p>
+  <p class="filler">滚动测试锚点：这一行位于页面较下方，可以在它附近画一条横线，然后向上滚动，观察墨迹与文字的相对位置是否保持不变。</p>
+  <p class="filler">文章结束。</p>
+</main>
+
+<script src="../vendor/perfect-freehand.js"></script>
+<script src="../src/annotate.js"></script>
+</body>
+</html>
